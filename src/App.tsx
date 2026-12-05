@@ -1,84 +1,173 @@
 import { useEffect, useState } from 'react';
 import Lenis from '@studio-freight/lenis';
-import { motion, useScroll, useSpring } from 'framer-motion';
-import { AntiGravityCanvas } from './components/canvas/AntiGravityCanvas';
-import { MagneticCursor } from './components/ui/MagneticCursor';
-import { CinematicNavbar } from './components/ui/CinematicNavbar';
-import { ProjectDetailModal } from './components/ui/ProjectDetailModal';
-import { ChamberOverlaySections } from './components/ui/ChamberOverlaySections';
-import { Project } from './types/portfolio';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { motion, MotionConfig } from 'framer-motion';
+import { LaptopKeynoteExperience } from './components/LaptopKeynoteExperience';
+import { Navbar } from './components/Navbar';
+import { CircuitBackground } from './components/CircuitBackground';
+import { Projects } from './components/Projects';
+import { Skills } from './components/Skills';
+import { Experience } from './components/Experience';
+import { Contact } from './components/Contact';
+import { Footer } from './components/Footer';
+import { PERSONAL_INFO, PROJECTS, SKILL_CATEGORIES, EXPERIENCE, CERTIFICATIONS } from './data/resumeData';
 
 export default function App() {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [currentChamber, setCurrentChamber] = useState(0);
-
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.4,
+      duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
 
+    lenis.on('scroll', ScrollTrigger.update);
+
+    const handleAnchorClick = (e: MouseEvent) => {
+      const anchor = (e.target as HTMLElement | null)?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const hash = anchor.getAttribute('href');
+      if (!hash || hash === '#') return;
+      const targetEl = document.querySelector(hash);
+      if (targetEl) {
+        e.preventDefault();
+        lenis.scrollTo(targetEl as HTMLElement, { offset: 0 });
+      }
+    };
+    document.addEventListener('click', handleAnchorClick);
+
+    let rafId = 0;
     function raf(time: number) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
-    requestAnimationFrame(raf);
+    rafId = requestAnimationFrame(raf);
 
-    const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = totalHeight > 0 ? window.scrollY / totalHeight : 0;
-      setScrollProgress(progress);
-
-      // Determine active chamber (0 to 4) based on scroll progress
-      if (progress < 0.2) setCurrentChamber(0);
-      else if (progress < 0.45) setCurrentChamber(1);
-      else if (progress < 0.65) setCurrentChamber(2);
-      else if (progress < 0.85) setCurrentChamber(3);
-      else setCurrentChamber(4);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      cancelAnimationFrame(rafId);
+      document.removeEventListener('click', handleAnchorClick);
+      lenis.off('scroll', ScrollTrigger.update);
       lenis.destroy();
     };
   }, []);
 
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(PERSONAL_INFO.email);
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 3000);
+  };
+
   return (
-    <div className="relative min-h-screen bg-[#030712] text-gray-100 selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
-      {/* Top HUD Progress Line */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-blue-500 via-cyan-400 to-purple-600 z-50 transform-origin-left"
-        style={{ scaleX }}
-      />
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-transparent text-ink">
+        {/* Faint noise texture only */}
+        <div aria-hidden="true" className="fixed inset-0 pointer-events-none bg-faint-noise z-0" />
 
-      {/* Physics Inertia Magnetic Cursor */}
-      <MagneticCursor />
+        <Navbar />
 
-      {/* Futuristic HUD Navbar */}
-      <CinematicNavbar currentChamber={currentChamber} />
+        <main className="relative z-10">
+          <LaptopKeynoteExperience>
+            <section
+              id="hero"
+              aria-labelledby="hero-heading"
+              className="relative min-h-screen flex flex-col justify-center px-6 md:px-16 pt-20"
+            >
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-r from-base/90 via-base/55 to-transparent pointer-events-none"
+              />
 
-      {/* Background WebGL Anti-Gravity 3D Canvas */}
-      <AntiGravityCanvas
-        scrollProgress={scrollProgress}
-        onSelectProject={(proj) => setSelectedProject(proj)}
-      />
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="relative z-10 max-w-[60ch]"
+              >
+                <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-muted mb-5">
+                  AI/ML &amp; Creative Web Architecture
+                </p>
 
-      {/* Content Chamber HTML Overlays */}
-      <ChamberOverlaySections
-        onSelectProject={(proj) => setSelectedProject(proj)}
-      />
+                <h1
+                  id="hero-heading"
+                  className="font-display text-5xl sm:text-7xl md:text-[64px] font-semibold tracking-[-0.03em] text-ink mb-5 leading-[1.02]"
+                >
+                  {PERSONAL_INFO.name}
+                </h1>
 
-      {/* Zero-G Technical Chamber Detail Modal */}
-      <ProjectDetailModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
-    </div>
+                <p className="text-[15px] sm:text-[17px] text-muted max-w-[60ch] leading-[1.65] mb-8">
+                  {PERSONAL_INFO.tagline}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-6">
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="px-5 py-2.5 rounded-tag bg-ink text-base font-medium text-[14px] hover:bg-white transition-colors"
+                  >
+                    {copiedEmail ? 'Email copied' : 'Get in touch'}
+                  </button>
+
+                  <a
+                    href="#projects"
+                    className="link-underline text-[14px] font-medium text-accent"
+                  >
+                    Selected work ↗
+                  </a>
+
+                  <a
+                    href={PERSONAL_INFO.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="link-underline text-[14px] text-muted hover:text-ink transition-colors"
+                  >
+                    GitHub
+                  </a>
+
+                  <a
+                    href={PERSONAL_INFO.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="link-underline text-[14px] text-muted hover:text-ink transition-colors"
+                  >
+                    LinkedIn
+                  </a>
+                </div>
+              </motion.div>
+            </section>
+          </LaptopKeynoteExperience>
+
+          {/* Post-hero sections with CircuitBackground */}
+          <div className="relative bg-transparent">
+            <CircuitBackground />
+
+            <div className="relative z-[1] bg-transparent">
+              <Projects projects={PROJECTS} />
+
+              <Skills categories={SKILL_CATEGORIES} />
+
+              <Experience
+                experience={EXPERIENCE}
+                education={PERSONAL_INFO.education}
+                certifications={CERTIFICATIONS}
+              />
+
+              <Contact
+                email={PERSONAL_INFO.email}
+                github={PERSONAL_INFO.github}
+                linkedin={PERSONAL_INFO.linkedin}
+              />
+
+              <Footer
+                name={PERSONAL_INFO.name}
+                email={PERSONAL_INFO.email}
+                github={PERSONAL_INFO.github}
+                linkedin={PERSONAL_INFO.linkedin}
+              />
+            </div>
+          </div>
+        </main>
+      </div>
+    </MotionConfig>
   );
 }

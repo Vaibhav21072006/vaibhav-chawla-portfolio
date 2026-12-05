@@ -4,16 +4,16 @@ export interface Project {
   tagline: string;
   description: string;
   status: 'Live' | 'In Progress' | 'Completed';
-  category: 'AI / ML' | 'Computer Vision' | 'Spatial & AR' | 'Algorithms';
+  category: 'AI / ML' | 'Computer Vision' | 'Spatial & AR' | 'Algorithms' | 'Full Stack' | '3D & Game Dev';
   techStack: string[];
   features: string[];
   challenges: string;
   solutions: string;
   githubUrl?: string;
   liveUrl?: string;
+  thumbnail?: string;
+  modelUrl?: string;
   featured: boolean;
-  position3D?: [number, number, number];
-  accentColor?: string;
 }
 
 export interface SkillCategory {

@@ -4,17 +4,27 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: "#030303",
-        surface: "#0e0e11",
-        glass: "rgba(255, 255, 255, 0.03)",
-        borderGlass: "rgba(255, 255, 255, 0.08)",
-        accent: "#3b82f6",
-        cyanGlow: "#06b6d4",
+        base: "#0A0A0B",
+        ink: "#EDEDED",
+        muted: "#8A8F98",
+        accent: "#5B8CFF",
+        cardSurface: "#0E1015",
+        mutedSoft: "#9AA0AA",
       },
       fontFamily: {
-        sans: ["SF Pro Display", "-apple-system", "BlinkMacSystemFont", "Inter", "sans-serif"],
+        display: ['"Inter Tight"', "Inter", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+        sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
+      },
+      borderRadius: {
+        card: "20px",
+        inner: "12px",
+        tag: "999px",
+      },
+      boxShadow: {
+        media: "0 16px 36px -16px rgba(0, 0, 0, 0.65)",
       },
     },
   },
   plugins: [],
-}
+};

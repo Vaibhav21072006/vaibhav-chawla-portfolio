@@ -35,91 +35,87 @@ export const PROJECTS: Project[] = [
     challenges: "Managing state across multi-turn conversational AI without losing interview context or exceeding API rate limits.",
     solutions: "Designed a lightweight token sliding window and custom queueing mechanism in TypeScript for seamless context preservation.",
     githubUrl: "https://github.com/Vaibhav21072006",
-    liveUrl: "https://interview-elite.vercel.app/",
-    featured: true,
-    position3D: [-3.8, 1.2, -4],
-    accentColor: "#3b82f6"
+    liveUrl: "https://youtu.be/-l5Zg09lFTY?si=wRwDaYve3sEwXnz8",
+    thumbnail: "/interview-elite-thumbnail.jpg",
+    featured: true
   },
   {
-    id: "research-ai-papers",
-    title: "Research AI Papers",
-    tagline: "AI-Powered Academic & Scientific Paper Search & Synthesizer",
-    description: "An intelligent platform designed to search, analyze, and synthesize scientific research papers using advanced AI language models for rapid academic discovery.",
+    id: "khojx",
+    title: "KhojX AI",
+    tagline: "Every Trace. Every Clue. One Investigation.",
+    description: "An intelligent search and investigation platform built to connect every trace and clue—surfacing relevant insights and synthesizing complex information with AI.",
     status: "Live",
     category: "AI / ML",
-    techStack: ["React", "TypeScript", "Tailwind CSS", "AI Search Engine", "Vercel"],
+    techStack: ["React", "TypeScript", "Tailwind CSS", "AI Search", "Vercel"],
     features: [
-      "Real-time semantic research paper search and analysis",
-      "Automated paper abstract summarization and key findings extraction",
-      "Interactive reader dashboard for scientific research"
+      "Fast semantic search and contextual query understanding",
+      "Clean, responsive interface built for rapid information discovery",
+      "Structured result synthesis and smart filtering"
     ],
-    challenges: "Processing complex scientific nomenclature and extracting concise key takeaways from long-format academic papers.",
-    solutions: "Implemented tailored prompt pipelines and structured JSON output parsers for key academic insights.",
+    challenges: "Delivering low-latency semantic results while keeping the search experience intuitive and distraction-free.",
+    solutions: "Optimized query pipelines and built a streamlined React + TypeScript UI with instant feedback states.",
     githubUrl: "https://github.com/Vaibhav21072006",
-    liveUrl: "https://research-ai-papers.vercel.app/",
-    featured: true,
-    position3D: [3.8, 0.8, -7],
-    accentColor: "#06b6d4"
+    liveUrl: "https://youtu.be/JjyVh5vUEJA?si=L_I2UH85b95zQv3J",
+    thumbnail: "https://img.youtube.com/vi/JjyVh5vUEJA/maxresdefault.jpg",
+    featured: true
   },
   {
-    id: "airshield-tryon",
-    title: "AirShield — AI Virtual Try-On",
-    tagline: "Computer Vision Pose Estimation & Garment Simulation Framework",
-    description: "Deep-learning application designed to compute body pose proportions from visual data and map garments accurately onto user images in real time.",
-    status: "In Progress",
-    category: "Computer Vision",
-    techStack: ["Python", "PyTorch", "OpenCV", "MediaPipe", "React", "Flask"],
-    features: [
-      "Keypoint-based body geometry extraction and scale mapping",
-      "Deformable garment warping relative to torso orientation",
-      "Interactive web UI preview"
-    ],
-    challenges: "Handling real-world occlusions and variable ambient light conditions during pose landmark detection.",
-    solutions: "Integrated pre-filtered MediaPipe pose landmarking combined with affine dynamic warping filters.",
-    githubUrl: "https://github.com/Vaibhav21072006",
-    featured: true,
-    position3D: [-3.2, -1.8, -10],
-    accentColor: "#a855f7"
-  },
-  {
-    id: "smart-navigation",
-    title: "EcoNav — Pollution-Aware Navigation",
-    tagline: "Dual-Objective Pathfinding Algorithm for Minimal AQI Exposure",
-    description: "Spatial routing system that dynamically recalculates path choices by balancing geometric distance against real-time Air Quality Index (AQI) telemetry.",
-    status: "In Progress",
-    category: "Algorithms",
-    techStack: ["Python", "A* Algorithm", "OpenStreetMap API", "AQI Sensor Data", "React"],
-    features: [
-      "Custom multi-objective pathfinding optimization",
-      "Real-time AQI heatmap integration",
-      "Interactive path comparison metrics dashboard"
-    ],
-    challenges: "Balancing exponential route expansion time when evaluating dual-weighted heuristics.",
-    solutions: "Implemented bounded Pareto-optimal search trees with cached spatial grid clusters.",
-    githubUrl: "https://github.com/Vaibhav21072006",
-    featured: true,
-    position3D: [3.5, -1.2, -13],
-    accentColor: "#10b981"
-  },
-  {
-    id: "snapchat-ar",
-    title: "Snapchat Spatial AR Experience",
-    tagline: "Custom Interactive Augmented Reality Lenses",
-    description: "Suite of spatial AR experiences created with Snapchat Lens Studio, featuring original 3D assets, custom shader logic, and real-time facial tracking.",
+    id: "porthole",
+    title: "Porthole",
+    tagline: "Interactive Digital Window & Real-Time Visual Workspace",
+    description: "A modern web platform crafted as a focused digital porthole—combining sleek visual architecture, smooth motion, and real-time interactive workflows.",
     status: "Completed",
-    category: "Spatial & AR",
-    techStack: ["Snapchat Lens Studio", "JavaScript", "Blender", "3D Modeling", "Shader Graph"],
+    category: "Full Stack",
+    techStack: ["React", "TypeScript", "Tailwind CSS", "Framer Motion", "Vite"],
     features: [
-      "Real-time face tracking and deformation effects",
-      "Custom dynamic lighting and material shaders",
-      "Published and used by tens of thousands of users"
+      "Fluid, high-frame-rate motion choreography and glassmorphic UI",
+      "Modular component architecture for responsive multi-device layouts",
+      "Clean state management and interactive data views"
     ],
-    challenges: "Optimizing high-polygon 3D meshes to maintain 60 FPS performance on mobile devices.",
-    solutions: "Retopologized high-poly meshes into low-poly LOD models and baked high-res lighting into normal maps.",
-    liveUrl: "https://snapchat.com",
-    featured: true,
-    position3D: [0, 1.8, -16],
-    accentColor: "#f59e0b"
+    challenges: "Maintaining smooth 60 FPS transitions across layered glassmorphic surfaces and dynamic layouts.",
+    solutions: "Leveraged GPU-accelerated transforms and lightweight Framer Motion springs for responsive interactions.",
+    githubUrl: "https://github.com/Vaibhav21072006",
+    liveUrl: "https://youtu.be/xHTzV9O-wt4?si=E_7k2jDLHKmAYpZj",
+    thumbnail: "https://img.youtube.com/vi/xHTzV9O-wt4/maxresdefault.jpg",
+    featured: true
+  },
+  {
+    id: "fitwit",
+    title: "Fitwit",
+    tagline: "AI Fashion Studio — Body Scanning, Virtual Try-On & Colour Intelligence",
+    description: "An AI-powered fashion studio featuring body scanning, virtual try-on, skin-tone colour intelligence, and weather-aware styling tailored to each user's body, tone, and occasion.",
+    status: "Completed",
+    category: "AI / ML",
+    techStack: ["React", "TypeScript", "Computer Vision", "Virtual Try-On", "Tailwind CSS"],
+    features: [
+      "AI body scanning and personalized body profile generation",
+      "Interactive Try-On Studio with skin-tone colour intelligence",
+      "AI Stylist and weather-aware outfit recommendations"
+    ],
+    challenges: "Accurately mapping body proportions, skin-tone palettes, and garment previews into a cohesive luxury web experience.",
+    solutions: "Combined computer-vision body profiling with a tailored AI stylist pipeline and high-contrast editorial UI.",
+    githubUrl: "https://github.com/Vaibhav21072006",
+    thumbnail: "/fitwit-thumbnail.jpg",
+    featured: true
+  },
+  {
+    id: "3d-game",
+    title: "Untitled 3D Game",
+    tagline: "Currently Building — Interactive 3D Web/Engine Game Experience",
+    description: "Currently working on an interactive 3D game featuring real-time physics, dynamic lighting, custom 3D assets, and responsive player controls.",
+    status: "In Progress",
+    category: "3D & Game Dev",
+    techStack: ["Three.js", "React Three Fiber", "TypeScript", "WebGL", "GLSL"],
+    features: [
+      "Real-time 3D environment with dynamic camera and lighting",
+      "Custom physics, collision handling, and smooth character/object controls",
+      "GPU-accelerated rendering targeting consistent 60 FPS"
+    ],
+    challenges: "Balancing rich 3D visual fidelity and physics calculations with smooth frame rates in real time.",
+    solutions: "Optimizing draw calls, instanced geometry, and frame-independent physics loops for fluid gameplay.",
+    githubUrl: "https://github.com/Vaibhav21072006",
+    modelUrl: "/avatar.glb",
+    featured: true
   }
 ];
 

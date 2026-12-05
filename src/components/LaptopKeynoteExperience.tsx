@@ -20,7 +20,7 @@ export const LaptopKeynoteExperience: React.FC<LaptopExperienceProps> = ({ child
         scrollTrigger: {
           trigger: containerRef.current,
           start: 'top top',
-          end: '+=200%',
+          end: '+=100%',
           pin: true,
           scrub: 1,
         }
@@ -51,9 +51,9 @@ export const LaptopKeynoteExperience: React.FC<LaptopExperienceProps> = ({ child
   }, []);
 
   return (
-    <div ref={containerRef} className="relative w-full h-screen overflow-hidden bg-background flex items-center justify-center">
-      <div className="absolute inset-0 bg-radial-gradient blur-3xl opacity-30 pointer-events-none" 
-           style={{ background: 'radial-gradient(circle at 50% 50%, rgba(59,130,246,0.15), transparent 70%)' }} />
+    <div ref={containerRef} className="relative w-full h-screen overflow-hidden bg-[#060913] flex items-center justify-center">
+      <div className="absolute inset-0 blur-3xl opacity-50 pointer-events-none"
+           style={{ background: 'radial-gradient(circle at 50% 45%, rgba(56,189,248,0.18), rgba(99,102,241,0.1) 40%, transparent 72%)' }} />
 
       <div className="keynote-overlay-text absolute top-4 md:top-6 lg:top-8 z-30 text-center pointer-events-none px-4 max-w-4xl mx-auto">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-panel text-[11px] md:text-xs tracking-widest text-cyan-400 uppercase mb-2 md:mb-3">
@@ -73,24 +73,24 @@ export const LaptopKeynoteExperience: React.FC<LaptopExperienceProps> = ({ child
 
       <div
         ref={laptopScreenRef}
-        className="relative z-20 w-[95vw] max-w-[1400px] h-[65vw] max-h-[820px] rounded-[24px] border border-white/20 shadow-2xl overflow-hidden bg-black transition-all duration-300 transform-gpu will-change-transform"
+        className="relative z-20 w-[95vw] max-w-[1400px] h-[65vw] max-h-[820px] rounded-[24px] border border-white/20 shadow-2xl overflow-hidden bg-[#070b14] transition-all duration-300 transform-gpu will-change-transform"
         style={{
-          boxShadow: '0 25px 80px -15px rgba(0, 0, 0, 0.9), 0 0 50px 0 rgba(59, 130, 246, 0.2)'
+          boxShadow: '0 25px 80px -15px rgba(0, 0, 0, 0.85), 0 0 60px 0 rgba(56, 189, 248, 0.2)'
         }}
       >
-        <div className="relative w-full h-full overflow-y-auto overflow-x-hidden custom-scroll-inside">
+        <div className="relative w-full h-full overflow-hidden">
           <video
             ref={videoRef}
             autoPlay
             muted
             playsInline
             loop
-            className="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none mix-blend-screen"
+            className="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none mix-blend-screen"
           >
             <source src="/laptop-animation.mp4" type="video/mp4" />
           </video>
 
-          <div className="relative z-10 w-full min-h-full">
+          <div className="relative z-10 w-full h-full">
             {children}
           </div>
         </div>
