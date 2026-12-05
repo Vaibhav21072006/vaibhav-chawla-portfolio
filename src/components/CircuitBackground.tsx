@@ -77,7 +77,7 @@ export const CircuitBackground: React.FC = () => {
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 65% 55% at 50% 48%, rgba(30, 95, 122, 0.14) 0%, transparent 72%)',
+            'radial-gradient(ellipse 65% 55% at 50% 48%, rgba(30, 95, 122, 0.22) 0%, transparent 72%)',
         }}
       />
 
@@ -91,7 +91,7 @@ export const CircuitBackground: React.FC = () => {
         <defs>
           {/* Seamless 360x360 PCB tile with 3-5 line parallel bundles, 45-deg corners, solder pads & IC footprints */}
           <pattern id="pcb-tile" width="360" height="360" patternUnits="userSpaceOnUse">
-            <g stroke="#1E5F7A" strokeOpacity="0.35" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
+            <g stroke="#1E5F7A" strokeOpacity="0.5" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
               {/* Horizontal/45-deg bundle A (3 parallel traces) */}
               <path d="M 0 60 H 90 L 126 96 H 250 L 286 60 H 360" />
               <path d="M 0 72 H 84 L 120 108 H 256 L 292 72 H 360" />
@@ -130,7 +130,7 @@ export const CircuitBackground: React.FC = () => {
             </g>
 
             {/* Solder-pad circles */}
-            <g fill="#050A10" stroke="#1E5F7A" strokeOpacity="0.45" strokeWidth="1.2">
+            <g fill="#050A10" stroke="#1E5F7A" strokeOpacity="0.6" strokeWidth="1.2">
               <circle cx="62" cy="14" r="2.4" />
               <circle cx="242" cy="214" r="2.4" />
               <circle cx="248" cy="226" r="2.4" />
@@ -156,7 +156,7 @@ export const CircuitBackground: React.FC = () => {
         </g>
 
         {/* Animated cyan (#38E1FF) data pulses along circuit paths */}
-        <g stroke="#38E1FF" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+        <g stroke="#38E1FF" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
           {PULSE_PATHS.map((p, idx) => (
             <path
               key={idx}
@@ -182,15 +182,15 @@ export const CircuitBackground: React.FC = () => {
         }}
       />
 
-      {/* Dark readability overlay (#050A10 at 55%) */}
-      <div className="absolute inset-0 bg-[#050A10]/55" />
+      {/* Dark readability overlay (#050A10 at 40%) */}
+      <div className="absolute inset-0 bg-[#050A10]/40" />
 
       {/* Radial vignette so edges are darker */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse at center, transparent 40%, rgba(5, 10, 16, 0.8) 100%)',
+            'radial-gradient(ellipse at center, transparent 42%, rgba(5, 10, 16, 0.68) 100%)',
         }}
       />
     </div>
