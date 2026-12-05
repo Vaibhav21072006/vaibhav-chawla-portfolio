@@ -55,7 +55,8 @@ export const PROJECTS: Project[] = [
     challenges: "Delivering low-latency semantic results while keeping the search experience intuitive and distraction-free.",
     solutions: "Optimized query pipelines and built a streamlined React + TypeScript UI with instant feedback states.",
     githubUrl: "https://github.com/Vaibhav21072006",
-    liveUrl: "https://youtu.be/JjyVh5vUEJA?si=L_I2UH85b95zQv3J",
+    liveUrl: "https://khojx-ai.vercel.app/",
+    demoUrl: "https://youtu.be/JjyVh5vUEJA?si=L_I2UH85b95zQv3J",
     thumbnail: "https://img.youtube.com/vi/JjyVh5vUEJA/maxresdefault.jpg",
     featured: true
   },

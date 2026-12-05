@@ -11,6 +11,7 @@ export interface Project {
   solutions: string;
   githubUrl?: string;
   liveUrl?: string;
+  demoUrl?: string;
   thumbnail?: string;
   modelUrl?: string;
   featured: boolean;

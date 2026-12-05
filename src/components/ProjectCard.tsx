@@ -100,21 +100,41 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
             ))}
           </div>
 
-          {targetUrl && (
-            <a
-              href={targetUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="group/link link-underline inline-flex items-center gap-1.5 text-[14px] font-medium text-accent"
-            >
-              <span>View project</span>
-              <span
-                aria-hidden="true"
-                className="inline-block transition-transform duration-200 group-hover/link:translate-x-[2px] group-hover/link:-translate-y-[2px]"
-              >
-                ↗
-              </span>
-            </a>
+          {(targetUrl || project.demoUrl) && (
+            <div className="flex flex-wrap items-center gap-6">
+              {targetUrl && (
+                <a
+                  href={targetUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group/link link-underline inline-flex items-center gap-1.5 text-[14px] font-medium text-accent"
+                >
+                  <span>View project</span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-block transition-transform duration-200 group-hover/link:translate-x-[2px] group-hover/link:-translate-y-[2px]"
+                  >
+                    ↗
+                  </span>
+                </a>
+              )}
+              {project.demoUrl && (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group/demo link-underline inline-flex items-center gap-1.5 text-[14px] font-medium text-mutedSoft hover:text-ink transition-colors"
+                >
+                  <span>Live demo</span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-block transition-transform duration-200 group-hover/demo:translate-x-[2px] group-hover/demo:-translate-y-[2px]"
+                  >
+                    ↗
+                  </span>
+                </a>
+              )}
+            </div>
           )}
         </div>
       </div>
